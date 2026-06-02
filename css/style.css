@@ -1,0 +1,294 @@
+/* @import url('https://fonts.googleapis.com/css2?family=New+Tegomin&display=swap');
+*{
+    padding: 0;
+    margin: 0;
+}
+
+.body{
+    background: url("../img/bg.jpg"); 
+    min-height: 100vh;
+    background-size: 100vw 100vh;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#scoreBox{
+    position: absolute;
+    top: 9px;
+    right: 200px;
+    font-size: 39px;
+    font-weight: bold;
+    font-family: 'New Tegomin', serif;
+}
+
+#hiscoreBox{
+    position: absolute;
+    top: 59px;
+    right: 140px;
+    font-size: 39px;
+    font-weight: bold;
+    font-family: 'New Tegomin', serif;
+}
+
+#board{
+    background: linear-gradient(rgb(170, 236, 170), rgb(236, 236, 167));
+    width: 90vmin;
+    height: 92vmin;
+    border: 2px solid black;
+    display: grid;
+    grid-template-rows: repeat(18, 1fr);
+    grid-template-columns: repeat(18, 1fr);
+}
+
+.head{
+    background: linear-gradient(rgb(240, 124, 124), rgb(228, 228, 129));
+    border: 2px solid rgb(34, 4, 34); 
+    transform: scale(1.02);
+    border-radius: 9px;
+}
+
+.snake{
+    background-color: purple;
+    border: .25vmin solid white;
+    border-radius: 12px;
+}
+
+.food{
+    background: linear-gradient(red, purple);
+    border: .25vmin solid black;
+    border-radius: 8px;
+} */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Background */
+.body{
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1f4037, #99f2c8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 🔵 HEADER */
+.header{
+    width: 100%;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    flex-wrap: wrap;
+}
+
+/* Logo */
+.logo-section{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-section img{
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid white;
+    transition: transform 0.3s;
+}
+
+.logo-section img:hover{
+    transform: scale(1.1);
+}
+
+/* Text */
+.text h1{
+    color: white;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.text p{
+    color: #00ffcc;
+    font-size: 13px;
+}
+
+.text span{
+    color: #bbb;
+    font-size: 11px;
+}
+
+/* 🎮 Game Stats */
+.game-stats{
+    display: flex;
+    gap: 15px;
+}
+
+.stat-box{
+    background: rgba(255,255,255,0.08);
+    padding: 10px 18px;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 85px;
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.stat-box:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.stat-box p{
+    font-size: 12px;
+    color: #ccc;
+}
+
+.stat-box h2{
+    color: #00ffcc;
+    font-size: 22px;
+    text-shadow: 0 0 8px #00ffcc;
+}
+
+/* 🟩 BOARD */
+#board{
+    width: 90vmin;
+    height: 90vmin;
+    max-width: 500px;
+    max-height: 500px;
+    background: radial-gradient(circle, #111, #000);
+    display: grid;
+    grid-template-rows: repeat(18, 1fr);
+    grid-template-columns: repeat(18, 1fr);
+    margin-top: 20px;
+    border: 4px solid #222;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+/* 🐍 Snake */
+/* .head{
+    background: url(../img/image.png);
+    border-radius: 4px;
+    box-shadow: 0 0 10px red;
+}
+
+.snake{
+    background: lime;
+    border-radius: 3px;
+} */
+
+.head{
+    background: url("../img/image.png");
+    background-size: cover;        /* image poora fill kare */
+    background-position: center;   /* center align */
+    background-repeat: no-repeat;
+
+    border-radius: 50%;
+}
+
+.snake{
+    background: lime;
+    border-radius: 50%;
+    box-shadow: 0 0 5px lime;
+}
+
+/* 🍎 Food */
+.food{
+    position: relative;
+}
+
+.food::before{
+    content: "\f5d1"; /* apple icon unicode */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    font-size: 30px;
+    color: red;
+}
+/* 🎮 Touch Controls */
+.touch-controls{    
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Middle row */
+.middle-row{
+    display: flex;
+    gap: 110px;
+}
+
+/* Buttons */
+.touch-controls button{
+    width: 65px;
+    height: 65px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #203a43, #2c5364);
+    color: white;
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    transition: all 0.2s ease;
+}
+
+/* Icon styling */
+.touch-controls i{
+    font-size: 24px;
+}
+
+/* Press effect */
+.touch-controls button:active{
+    transform: scale(0.9);
+    background: #00ffcc;
+    color: black;
+}
+
+/* 📱 Mobile only */
+@media (max-width: 768px){
+    .touch-controls{
+        display: flex;
+    }
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px){
+    .header{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .game-stats{
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    #board{
+        width: 95vmin;
+        height: 95vmin;
+    }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnakeMania - Ek Gaming Katha</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- <div class="body"
+
+        <div class="header">
+            <div class="logo-section">
+                <img src="./img/logo (2).png" alt="logo">
+                <div class="text">
+                    <h1>SnakeMania</h1>
+                    <p>Ek Gaming Katha</p>
+                    <span>By Kolte</span>
+                </div>
+            </div>
+        </div>
+        <div id="scoreBox">Score: 0</div>
+        <div id="hiscoreBox">HiScore: 0</div>
+        <div id="board"></div>
+    </div> -->
+
+    <div class="body">
+
+        <!-- 🔵 HEADER -->
+        <div class="header">
+
+            <!-- Logo + Title -->
+            <div class="logo-section">
+                <img src="./img/logo (2).png" alt="logo">
+                <div class="text">
+                    <h1>SnakeMania</h1>
+                    <p>Ek Gaming Katha</p>
+                    <span>By Kolte</span>
+                </div>
+            </div>
+
+            <!-- 🎮 Game Stats -->
+            <div class="game-stats">
+                <div class="stat-box">
+                    <p>Score</p>
+                    <h2 id="score">0</h2>
+                </div>
+
+                <div class="stat-box">
+                    <p>Level</p>
+                    <h2 id="level">1</h2>
+                </div>
+
+                <div class="stat-box">
+                    <p>High</p>
+                    <h2 id="highScore">0</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 🟩 GAME BOARD -->
+        <div id="board"></div>
+
+        <div class="touch-controls">
+            <button onclick="moveUp()"><i style='font-size:24px' class='fas'>&#xf35b;</i></button>
+
+            <div class="middle-row">
+                <button onclick="moveLeft()"><i style='font-size:24px' class='fas'>&#xf359;</i></button>
+                <button onclick="moveRight()"><i style='font-size:24px' class='fas'>&#xf35a;</i>
+                </button>
+            </div>
+
+            <button onclick="moveDown()"><i style='font-size:24px' class='fas'>&#xf358;</i></button>
+        </div>
+
+    </div>
+
+</body>
+<script src="js/index.js"></script>
+
+
+</html>
